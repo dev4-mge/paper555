@@ -1,0 +1,267 @@
+@extends('frontend.master')
+
+@section('front')
+
+    <head>
+
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Acme&family=Roboto+Condensed&display=swap"
+              rel="stylesheet">
+    </head>
+
+    <div class="viewport-content owl-carousel">
+        @foreach($slider as $row)
+            <div class="single-slider bg-1">
+                <img src="{{URL($row->image)}}">
+            </div>
+        @endforeach
+
+
+    </div>
+    <div class="marquee-area">
+        <div class="row">
+            <div class="col m12 ">
+                <marquee width="100%" direction="left" height="40px">
+                    @foreach($notice as $row)
+                        <span style="padding-right: 10px;">{{$row->notice}}</span>
+                    @endforeach
+                </marquee>
+            </div>
+        </div>
+    </div>
+
+    <div class="image-gallery">
+        <!-- <div class="container"> -->Free Post
+        <div class="row">
+            <div class="col m4">
+                @foreach($homeImage as $row)
+                    <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
+                                                                         class="materialboxed responsive-img homeImageResponsive">
+                    </div>
+                @endforeach
+                {{--                        <div class="col  m12 s6 single-images z-depth-2"><img src="https://source.unsplash.com/800x600/?sand" alt="" class="materialboxed responsive-img"></div>--}}
+                {{--                    <div class="col m12 s6 single-images z-depth-2"><img src="https://source.unsplash.com/800x600/?boat" alt="" class="materialboxed responsive-img"></div>--}}
+                {{--                    <div class="col m12 s6 single-images z-depth-2"><img src="https://source.unsplash.com/800x600/?cruise" alt="" class="materialboxed responsive-img"></div>--}}
+            </div>
+
+            <div class="col m8">
+                <div class="row ">
+                    <div class="col12 ">
+                        <div class="payment-options box-shadow card">
+                            <p style="font-family: 'Acme', sans-serif;font-size:22px;">Payment Options:</p>
+                            <ul>
+                                <li><img src="{{asset('frontend/images/american.png')}}" alt="img"></li>
+                                <li><img src="{{asset('frontend/images/bitcoin.png')}}" alt="img"></li>
+                                <li><img src="{{asset('frontend/images/mastercard.png')}}" alt="img"></li>
+                                <li><img src="{{asset('frontend/images/paypal.png')}}" alt="img"></li>
+                                <li><img src="{{asset('frontend/images/visa.png')}}" alt="img"></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col m6 s12">
+
+
+                        <div class="vip-paper box-shadow z-depth-2 no-margin">
+                            <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center;color:yellow;">
+                                Admin Post</h2>
+                            <ul class="scr3">
+                                @foreach($freeRecord as $row)
+
+                                    <li>
+                                        <a href="{{URL('/image/firstpaper/Free record/'.$row->date)}}">{{ date('d/m/Y',strtotime($row->date))}}</a>
+                                    </li>
+
+
+                                @endforeach
+
+                            </ul>
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="col m6 s12">
+                        <div class="vip-paper box-shadow z-depth-2">
+                            <h2 style="font-family: 'Acme', sans-serif;font-size:22px; text-align:center;">Free
+                                Post</h2> @if(Session::has('name'))
+                                <span>
+                                        <a style="font-weight: bold; color: darkslateblue" href="{{URL('/post')}}"><i
+                                                class="fa fa-slack" aria-hidden="true"></i>Create a post</a>
+                                        </span>
+                            @endif
+                            <ul class="scr3">
+
+
+                                @foreach($post as $row)
+                                    <li class="list-group-item">
+
+                                        <span class="pull-right label bg-primary inline m-t-sm">{{$row->title}}</span>
+                                        <a href="{{URL('/post/view/'.$row->id)}}"> <img src="{{URL($row->user_photo)}}"
+                                                                                        class="r r-2x imgclass"> {{$row->user_name}}
+                                        </a>
+                                    </li>
+
+
+                                @endforeach
+
+
+
+
+
+
+
+
+
+                                {{--  @foreach($post as $row)
+                                      <li style="text-align: center;"><a href="{{URL('/post/view/'.$row->id)}}"><img height="150px" width="100px" src="{{URL($row->image)}}" alt="img"></a></li>
+                                  @endforeach--}}
+                            </ul>
+                        </div>
+                    </div>
+
+
+                    <div class="video-area-bg ">
+                        <div class="col m6 s12">
+                            <div class="video-area box-shadow card z-depth-2">
+                                <iframe width="100%" height="315"
+                                        src="{{'https://www.youtube.com/embed/'.$youtube->link}}" frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="col m6 s12">
+                            <div class="vip-paper box-shadow z-depth-2 no-margin ">
+                                <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center; color:green;">
+                                    Active Members</h2>
+                                <ul style="font-family: 'Acme', sans-serif;
+font-family: 'Roboto Condensed', sans-serif;" class="scr2 active">
+                                    @foreach($alluser as $row)
+
+                                        <li><a href="#"><img src="{{URL($row->image)}}" alt="img">{{$row->full_name}}
+                                                <span
+                                                    @if($activemember) @foreach($activemember as $act) @if($act->name==$row->id)class="circle badge green"
+                                                    @else class="circle badge red"
+                                                    @endif @endforeach class="circle badge red" @else @endif ></span>
+                                            </a></li>
+
+                                    @endforeach
+
+
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-area-bg">
+                        <div class="col m6 s12" style="margin-top:15px;">
+                            <div class="video-area-bg-2 ">
+
+
+                                <div class="vip-paper box-shadow z-depth-2 no-margin">
+                                    <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center;color:red;">
+                                        Vip Gallery</h2>
+                                    <ul class="scr3">
+                                        @foreach($data as $row)
+                                            <li><a style="font-family: 'Acme', sans-serif;
+font-family: 'Roboto Condensed', sans-serif; font-size:26px;"
+                                                   href="{{URL('/image/firstpaper/expiry/'.$row->date)}}">{{ date('d/m/Y',strtotime($row->date))}}</a>
+                                            </li>
+
+                                        @endforeach
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col m6 s12" style="margin-top:15px;">
+                            <div class="video-area-bg-2 ">
+
+
+                                <div class="vip-paper box-shadow z-depth-2 no-margin">
+                                    <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center;color:yellow;">
+                                        Free Record</h2>
+                                    <ul class="scr3">
+                                        @foreach($freeRecord as $row)
+
+                                            <li>
+                                                <a href="{{URL('/image/firstpaper/Free record/'.$row->date)}}">{{ date('d/m/Y',strtotime($row->date))}}</a>
+                                            </li>
+
+
+                                        @endforeach
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+        <!-- </div> -->
+    </div>
+    <script src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
+    <script src="{{asset('frontend/js/owl.carousel.min.js')}}"></script>
+
+
+    <script type="text/javascript">
+
+
+        //owl client logo slider js
+        $('.viewport-content').owlCarousel({
+            loop: true,
+            autoplay: true,
+            dots: false,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                600: {
+                    items: 1
+                },
+                1000: {
+                    items: 1
+                }
+            }
+        });
+
+
+        $('.owl-carousel').owlCarousel({
+            loop: true,
+            margin: 10,
+            responsiveClass: true,
+            responsive: {
+                0: {
+                    items: 1,
+                    nav: true
+                },
+                600: {
+                    items: 1,
+                    nav: false
+                },
+                1000: {
+                    items: 1,
+                    nav: true,
+                    loop: false
+                }
+            }
+        })
+
+
+    </script>
+
+
+@endsection
