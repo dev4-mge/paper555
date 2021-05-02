@@ -36,31 +36,35 @@
         <!-- <div class="container"> -->Free Post
         <div class="row">
             <div class="col m4">
-                @foreach($homeImage as $row)
+                @foreach($homeImage1 as $row)
                     <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
                                                                          class="materialboxed responsive-img homeImageResponsive">
                     </div>
                 @endforeach
-                {{--                        <div class="col  m12 s6 single-images z-depth-2"><img src="https://source.unsplash.com/800x600/?sand" alt="" class="materialboxed responsive-img"></div>--}}
-                {{--                    <div class="col m12 s6 single-images z-depth-2"><img src="https://source.unsplash.com/800x600/?boat" alt="" class="materialboxed responsive-img"></div>--}}
-                {{--                    <div class="col m12 s6 single-images z-depth-2"><img src="https://source.unsplash.com/800x600/?cruise" alt="" class="materialboxed responsive-img"></div>--}}
+                {{ $homeImage1->appends(['homeImage1' => $homeImage1->currentPage()])->links() }}
+                @foreach($homeImage2 as $row)
+                    <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
+                                                                         class="materialboxed responsive-img homeImageResponsive">
+                    </div>
+                @endforeach
+                {{ $homeImage2->appends(['homeImage2' => $homeImage2->currentPage()])->links()}}
+                @foreach($homeImage3 as $row)
+                    <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
+                                                                         class="materialboxed responsive-img homeImageResponsive">
+                    </div>
+                @endforeach
+                {{ $homeImage3->appends(['homeImage3' => $homeImage3->currentPage()])->links() }}
+                <div class="col m12 s6">
+                @foreach($homeImage4 as $row)
+                    <img src="{{URL($row->image)}}" alt=""
+                                                                         class="materialboxed responsive-img homeImageResponsive">
+                    
+                @endforeach
+                {{ $homeImage4->appends(['homeImage4' => $homeImage4->currentPage()])->links() }}
+                </div>
             </div>
 
             <div class="col m8">
-                <div class="row ">
-                    <div class="col12 ">
-                        <div class="payment-options box-shadow card">
-                            <p style="font-family: 'Acme', sans-serif;font-size:22px;">Payment Options:</p>
-                            <ul>
-                                <li><img src="{{asset('frontend/images/american.png')}}" alt="img"></li>
-                                <li><img src="{{asset('frontend/images/bitcoin.png')}}" alt="img"></li>
-                                <li><img src="{{asset('frontend/images/mastercard.png')}}" alt="img"></li>
-                                <li><img src="{{asset('frontend/images/paypal.png')}}" alt="img"></li>
-                                <li><img src="{{asset('frontend/images/visa.png')}}" alt="img"></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
 
 
                 <div class="row">
@@ -219,6 +223,8 @@ font-family: 'Roboto Condensed', sans-serif; font-size:26px;"
 
     <script type="text/javascript">
 
+        $('.pagination > :first-child > .page-link').text('Prev');
+        $('.pagination > :last-child > .page-link').text('Next');
 
         //owl client logo slider js
         $('.viewport-content').owlCarousel({
