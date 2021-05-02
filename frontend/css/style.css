@@ -450,6 +450,9 @@ nav .nav-wrapper {
     margin-right: 7px;
 }
 
+.login-area li a .material-icons {
+    vertical-align: middle;
+}
 
 /*.header-top{
     background: #912D3E;;
@@ -925,18 +928,22 @@ ul.hide-on-med-and-down {
     .pagination .page-item:last-child a {
         color: yellow;
     }
+
     .pagination .page-item:last-child {
         border-right: none;
     }
+
     .pagination .page-item {
         background: #4BB04C;
         border-right: 1px solid #fff;
         float: left;
     }
-    .pagination .page-item.disabled{
+
+    .pagination .page-item.disabled {
         background: none;
     }
-      .pagination li.active,
+
+    .pagination li.active,
     .pagination li a {
 
         color: #fff;
@@ -1010,7 +1017,14 @@ ul.hide-on-med-and-down {
     }
 
     .login-area.guest-user li a {
-        font-size: 10px !important;
+        font-size: 16px !important;
+        font-weight: 600;
+    }
+
+    .login-area.guest-user li:last-child {
+        padding: 5px;
+        border: 3px solid #fff;
+        border-radius: 20px;
     }
 
     .active span img {
@@ -1038,8 +1052,94 @@ ul.hide-on-med-and-down {
     /**/
 
 
+    
+    
+    
+    
+/*    user-name-icons*/
+    
+    .user-name-icons .image{
+        display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    }
+    .user-name-icons .image img{
+        width: 100%;
+    }
+    
+    .user-name-icons {
+    padding: 5px;
+    border-bottom: 1px solid #fff;
+}
 
-
+    
+ .user-name-icons span {
+    vertical-align: top;
+     color: yellow;
+}   
+    
+    
+  li.user-name-icons .name {
+    display: inline-block;
+}  
+    
+  .user-name-icons .name a {
+    border-bottom: none;
+    padding: 0;
+    color: yellow;
+    font-size: 14px;
+    font-weight: 600;
+}
+    
+    .user-name-icons i.Tiny.material-icons {
+    vertical-align: middle;
+}
+   span.time i.Tiny.material-icons,
+    .user-name-icons span.office {
+    color: #fff;
+}
+    .user-name-icons span.office i.Tiny.material-icons{
+        color: #93c2d6;
+    } 
+    
+    
+    span.reviews .material-icons {
+    font-size: 12px;
+}
+    
+    
+  .user-name-icons .img {
+    display: inline-block;
+    width: 50px;
+    vertical-align: top;
+}
+    .user-name-icons .text-area {
+    display: inline-block;
+    width: calc(100% - 60px);
+}
+    .user-name-icons span.reviews {
+    color: #B3892E;
+}
+      .user-name-icons span.blank-star {
+    color: #fff;
+}
+    
+    
+   .user-name-icons span.date {
+    color: #27A9E1;
+} 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     ul.hide-on-med-and-down li a span.material-icons {
         font-size: 25px;
         line-height: 52px;
