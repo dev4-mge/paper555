@@ -20,7 +20,10 @@
                                 <option value="Last paper">Last paper</option>
                                 <option value="Free record">Free record</option>
                                 <option value="Slider">Slider</option>
-                                <option value="Home">Home</option>
+                                <option value="Home1">Home 1</option>
+                                <option value="Home2">Home 2</option>
+                                <option value="Home3">Home 3</option>
+                                <option value="Home4">Home 4</option>
 
                             </select></td>
                         <td width="15%" align="right"><label id="expiryLabel">Expiry day</label></td>
@@ -113,6 +116,12 @@
 
             $('#upload_form').on('submit', function (event) {
                 event.preventDefault();
+                var date=$("#date").val();
+
+                if(!date){
+                    alert("Please Provide a valid date");
+                    return;
+                }
                 $.ajax({
                     url: '{{URL('/admin/image/save')}}',
                     method: "POST",

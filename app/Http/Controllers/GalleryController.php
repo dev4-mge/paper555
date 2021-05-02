@@ -31,9 +31,9 @@ class GalleryController extends Controller
 
     public function save(Request $request)
     {
-        $request->validate([
-            'select_file.*' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
-        ]);
+        // $request->validate([
+        //     'select_file.*' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
+        // ]);
 
         $request->file('select_file'); //  $image = $request->file('select_file');
         if ($request->hasFile('select_file')) {
@@ -203,7 +203,13 @@ class GalleryController extends Controller
         $slider = Gallery::where('section', 'Slider')->get();
         $youtube = Youtubelink::where('status', '1')->first();
         $notice = notice::all();
-        $homeImage = Gallery::where('section', 'Home')->limit(4)->get();
+        
+        $homeImage1 = Gallery::where('section', 'Home1')->paginate(1, ['*'], 'homeImage1');
+        $homeImage2 = Gallery::where('section', 'Home2')->paginate(1, ['*'], 'homeImage2');
+        $homeImage3 = Gallery::where('section', 'Home3')->paginate(1, ['*'], 'homeImage3');
+        $homeImage4 = Gallery::where('section', 'Home4')->paginate(1, ['*'], 'homeImage4');
+        
+        
         $data = Gallery::select('date')->where('section', 'Vip')->
         whereRaw('DATEDIFF(now(),date) > expiry')->distinct()->orderBy('date', 'desc')->get();
         $alluser = Vipuser::where('status', '1')->whereRaw('DATEDIFF(now(),date) < plan')->orderBy('id', 'desc')->get();
@@ -212,7 +218,7 @@ class GalleryController extends Controller
         $freeRecord = Gallery::select('date')->where('section', 'Free record')->distinct()->orderBy('date', 'desc')->get();
 //        return response()->json($data);
 
-        return view('frontend.home.home', compact(['data', 'post', 'activemember', 'alluser', 'slider', 'homeImage', 'notice', 'freeRecord', 'youtube']));
+        return view('frontend.home.home', compact(['data', 'post', 'activemember', 'alluser', 'slider', 'homeImage1','homeImage2','homeImage3','homeImage4', 'notice', 'freeRecord', 'youtube']));
     }
 
 
