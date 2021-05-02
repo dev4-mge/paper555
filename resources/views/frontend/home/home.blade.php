@@ -33,27 +33,33 @@
     </div>
 
     <div class="image-gallery">
-        <!-- <div class="container"> -->Free Post
+        <!-- <div class="container"> -->
         <div class="row">
             <div class="col m4">
+                <div class="col m12 s6 single-images z-depth-2">
                 @foreach($homeImage1 as $row)
-                    <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
+                    <img src="{{URL($row->image)}}" alt=""
                                                                          class="materialboxed responsive-img homeImageResponsive">
-                    </div>
+                    
                 @endforeach
                 {{ $homeImage1->appends(['homeImage1' => $homeImage1->currentPage()])->links() }}
+                </div>
+                <div class="col m12 s6 single-images z-depth-2">
                 @foreach($homeImage2 as $row)
-                    <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
+                    <img src="{{URL($row->image)}}" alt=""
                                                                          class="materialboxed responsive-img homeImageResponsive">
-                    </div>
+                    
                 @endforeach
                 {{ $homeImage2->appends(['homeImage2' => $homeImage2->currentPage()])->links()}}
+                </div>
+                <div class="col m12 s6 single-images z-depth-2">
                 @foreach($homeImage3 as $row)
-                    <div class="col m12 s6 single-images z-depth-2"><img src="{{URL($row->image)}}" alt=""
+                    <img src="{{URL($row->image)}}" alt=""
                                                                          class="materialboxed responsive-img homeImageResponsive">
-                    </div>
+                    
                 @endforeach
                 {{ $homeImage3->appends(['homeImage3' => $homeImage3->currentPage()])->links() }}
+                </div>
                 <div class="col m12 s6">
                 @foreach($homeImage4 as $row)
                     <img src="{{URL($row->image)}}" alt=""
