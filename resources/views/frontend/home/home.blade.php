@@ -100,8 +100,7 @@
 
                     <div class="col m6 s12">
                         <div class="vip-paper box-shadow z-depth-2">
-                            <h2 style="font-family: 'Acme', sans-serif;font-size:22px; text-align:center;">Free
-                                Post</h2> @if(Session::has('name'))
+                            <h2 style="font-family: 'Acme', sans-serif;font-size:22px; text-align:center;">Free Post</h2> @if(Session::has('name'))
                                 <span>
                                         <a style="font-weight: bold; color: darkslateblue" href="{{URL('/post')}}"><i
                                                 class="fa fa-slack" aria-hidden="true"></i>Create a post</a>
@@ -123,17 +122,25 @@
                                 @endforeach
 
 
-
-
-
-
-
-
-
                                 {{--  @foreach($post as $row)
                                       <li style="text-align: center;"><a href="{{URL('/post/view/'.$row->id)}}"><img height="150px" width="100px" src="{{URL($row->image)}}" alt="img"></a></li>
                                   @endforeach--}}
+                                  
+                                  
+                                 <li class="user-name-icons">
+                                    <span class="image"><img src="" alt=""></span>
+                                     <span class="name">Mr. Jhon abc</span>
+                                     <span class="reviews"><i class="Small material-icons">star</i> <i class="Small material-icons">star</i> <i class="Small material-icons">star</i> <i class="Small material-icons">star</i></span>
+                                     <span class="date">02.05.2021</span>
+                                     <span class="text">Thai Lottery Singal Digit</span>
+                                     <span class="office"> <i class="Small material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE</span>
+                                     <span class="time"> <i class="Small material-icons">access_time</i></span>
+                                 </li> 
+                                  
                             </ul>
+                            
+                            
+                            
                         </div>
                     </div>
 
