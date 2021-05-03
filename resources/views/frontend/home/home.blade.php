@@ -60,7 +60,7 @@
                 @endforeach
                 {{ $homeImage3->appends(['homeImage3' => $homeImage3->currentPage()])->links() }}
                 </div>
-                <div class="col m12 s6">
+                <div class="col m12 s6 single-images z-depth-2">
                 @foreach($homeImage4 as $row)
                     <img src="{{URL($row->image)}}" alt=""
                                                                          class="materialboxed responsive-img homeImageResponsive">
@@ -100,8 +100,7 @@
 
                     <div class="col m6 s12">
                         <div class="vip-paper box-shadow z-depth-2">
-                            <h2 style="font-family: 'Acme', sans-serif;font-size:22px; text-align:center;">Free
-                                Post</h2> @if(Session::has('name'))
+                            <h2 style="font-family: 'Acme', sans-serif;font-size:22px; text-align:center;">Free Post</h2> @if(Session::has('name'))
                                 <span>
                                         <a style="font-weight: bold; color: darkslateblue" href="{{URL('/post')}}"><i
                                                 class="fa fa-slack" aria-hidden="true"></i>Create a post</a>
@@ -123,17 +122,32 @@
                                 @endforeach
 
 
-
-
-
-
-
-
-
                                 {{--  @foreach($post as $row)
                                       <li style="text-align: center;"><a href="{{URL('/post/view/'.$row->id)}}"><img height="150px" width="100px" src="{{URL($row->image)}}" alt="img"></a></li>
                                   @endforeach--}}
+                                  
+                                  
+                                 <li class="user-name-icons">
+                                   
+                                   <div class="img">
+                                        <span class="image"><img src="http://paper.com/public/images/810473666.jpeg" alt=""></span>
+                                   </div>
+                                   <div class="text-area">
+                                        <span class="name"><a href="#">Md. Zafar</a></span>
+                                     <span class="reviews"><i class="Tiny material-icons">star</i><i class="Tiny material-icons">star</i><i class="Tiny material-icons">star</i><i class="Tiny material-icons">star</i><span class="blank-star"><i class="Tiny material-icons">star_border</i><i class="Tiny material-icons">star_border</i><i class="Tiny material-icons">star_border</i><i class="Tiny material-icons">star_border</i></span></span>
+                                     <span class="date">02.05.2021</span>
+                                     <span class="text">Thai Lottery Singal Digit...............</span>
+                                     <span class="office"> <i class="Tiny material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE.......</span>
+                                     <span class="time"> <i class="Tiny material-icons">access_time</i> 45 Minutes</span>
+                                   </div>
+                                   
+                                    
+                                 </li> 
+                                  
                             </ul>
+                            
+                            
+                            
                         </div>
                     </div>
 

@@ -75,8 +75,8 @@ dashboard
 </span>Dashboard</a></li></ul>
                     @else
                    <ul class="login-area guest-user">
-                       <li><a href="{{URL('/vuser')}}"><i class="fal fa-user-plus"></i> Register</a></li>
-                       <li><a href="#modal1" class="modal-trigger"> <i class="far fa-sign-in-alt"></i> Login</a></li>
+                       <li><a href="{{URL('/vuser')}}"><i class="Small material-icons">account_circle</i>  Register</a></li>
+                       <li><a href="#modal1" class="modal-trigger"> Login</a></li>
                    </ul>
                        @endif
 
