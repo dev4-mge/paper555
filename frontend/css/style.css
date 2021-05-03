@@ -927,7 +927,10 @@ ul.hide-on-med-and-down {
 
 
 
-    .pagination .page-item.disabled,
+}
+
+
+.pagination .page-item.disabled,
     .pagination .page-item:first-child a,
     .pagination .page-item:last-child a {
         color: yellow;
@@ -965,11 +968,6 @@ ul.hide-on-med-and-down {
     }
 
 
-
-
-
-}
-
 .single-slider img {
     height: 422px;
 }
@@ -1004,63 +1002,7 @@ ul.hide-on-med-and-down {
     background: #912D3E;
 }
 
-
-
-@media only screen and (max-width: 640px) {
-
-    .paper-logo {
-        font-size: 24px;
-    }
-
-    .login-area {
-        margin-top: 0;
-    }
-
-    .login-area li a {
-        font-size: 0;
-    }
-
-    .login-area.guest-user li a {
-        font-size: 16px !important;
-        font-weight: 600;
-    }
-
-    .login-area.guest-user li:last-child {
-        padding: 5px;
-        border: 3px solid #fff;
-        border-radius: 20px;
-    }
-
-    .active span img {
-        width: 0;
-        height: 0;
-    }
-
-    .login-area .active {
-        overflow-y: scroll;
-        max-width: 140px;
-        height: 30px;
-        vertical-align: top;
-    }
-
-    .login-area .active span {
-        /*max-width: 140px;*/
-
-        /*display: inline-block;*/
-        /*overflow: scroll;*/
-
-        font-size: 12px;
-        color: yellow;
-    }
-
-    /**/
-
-
-
-
-
-
-    /*    user-name-icons*/
+ /*    user-name-icons*/
 
     .user-name-icons .image {
         display: inline-block;
@@ -1141,7 +1083,8 @@ ul.hide-on-med-and-down {
     }
 
     ul.pagination {
-        display: inline-block;
+        display: block;
+        overflow: hidden;
         padding: 5px;
         background: red;
         margin-top: 8px;
@@ -1214,6 +1157,57 @@ ul.hide-on-med-and-down {
     margin: 30px 0;
 }
 
+
+@media only screen and (max-width: 640px) {
+
+    .paper-logo {
+        font-size: 24px;
+    }
+
+    .login-area {
+        margin-top: 0;
+    }
+
+    .login-area li a {
+        font-size: 0;
+    }
+
+    .login-area.guest-user li a {
+        font-size: 16px !important;
+        font-weight: 600;
+    }
+
+    .login-area.guest-user li:last-child {
+        padding: 5px;
+        border: 3px solid #fff;
+        border-radius: 20px;
+    }
+
+    .active span img {
+        width: 0;
+        height: 0;
+    }
+
+    .login-area .active {
+        overflow-y: scroll;
+        max-width: 140px;
+        height: 30px;
+        vertical-align: top;
+    }
+
+    .login-area .active span {
+        /*max-width: 140px;*/
+
+        /*display: inline-block;*/
+        /*overflow: scroll;*/
+
+        font-size: 12px;
+        color: yellow;
+    }
+
+    /**/
+
+
 }
 
 
@@ -1246,5 +1240,15 @@ ul.hide-on-med-and-down {
 @media only screen and (min-width: 768px) {
     .single-images img {
         height: 305px;
+    }
+    
+    
+    .pagination li a,
+    .pagination li.active,
+    .pagination .page-item.disabled {
+               
+        font-size: 16px;
+       
+
     }
 }
