@@ -110,6 +110,10 @@ Route::get('/admin/Ipaddress','GalleryController@allIpAddress');
 Route::get('/admin/change/password','CredentialController@chnagePasswordForm');
 Route::post('/admin/change/password/save','CredentialController@chnagePassword');
 
+//Ratings
+
+Route::get('/admin/manage/ratings','RatingController@manageRatings');
+Route::get('/admin/change/rating/{id}','RatingController@changeRating');
 
  });
 

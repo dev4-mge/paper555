@@ -113,6 +113,7 @@ class ImageController extends Controller
         $data->trans_id = $request->transiction_id;
         $data->password = $request->password;
         $data->status = "0";
+        $data->ratings = "0";
         $data->save();
 
         $mes = "Your registration is pending";
