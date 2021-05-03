@@ -60,7 +60,7 @@
                 @endforeach
                 {{ $homeImage3->appends(['homeImage3' => $homeImage3->currentPage()])->links() }}
                 </div>
-                <div class="col m12 s6">
+                <div class="col m12 s6 single-images z-depth-2">
                 @foreach($homeImage4 as $row)
                     <img src="{{URL($row->image)}}" alt=""
                                                                          class="materialboxed responsive-img homeImageResponsive">

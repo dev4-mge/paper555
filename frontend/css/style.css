@@ -625,7 +625,7 @@ ul.footer-menu li a:hover {
     margin: 0 10px 30px;
     padding: 0;
 
-    background: #333;
+    background: #8E252D;
     padding: 5px;
 }
 
@@ -875,12 +875,16 @@ ul.hide-on-med-and-down {
     }
 
     .row .single-images.col.s6 {
+        width: calc(50% - 0px);
+        margin: 0;
+        /*
         width: calc(50% - 20px);
-        /*margin-left: auto;
+        margin-left: auto;
     left: auto;
     right: auto;
     margin: 10px;
-    padding: 0;*/
+    padding: 0;
+*/
     }
 
     .payment-options {
@@ -952,10 +956,11 @@ ul.hide-on-med-and-down {
     .pagination li a,
     .pagination li.active,
     .pagination .page-item.disabled {
-        padding: 0 5px;
+        /*        padding: 0 5px;*/
+        padding: 0 6.6px;
         line-height: 30px;
         font-size: 16px;
-        margin-bottom: 10px;
+        /*        margin-bottom: 10px;*/
         font-weight: 600;
 
     }
@@ -1052,94 +1057,101 @@ ul.hide-on-med-and-down {
     /**/
 
 
-    
-    
-    
-    
-/*    user-name-icons*/
-    
-    .user-name-icons .image{
+
+
+
+
+    /*    user-name-icons*/
+
+    .user-name-icons .image {
         display: inline-block;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    overflow: hidden;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
     }
-    .user-name-icons .image img{
+
+    .user-name-icons .image img {
         width: 100%;
     }
-    
-    .user-name-icons {
-    padding: 5px;
-    border-bottom: 1px solid #fff;
-}
 
-    
- .user-name-icons span {
-    vertical-align: top;
-     color: yellow;
-}   
-    
-    
-  li.user-name-icons .name {
-    display: inline-block;
-}  
-    
-  .user-name-icons .name a {
-    border-bottom: none;
-    padding: 0;
-    color: yellow;
-    font-size: 14px;
-    font-weight: 600;
-}
-    
+    .user-name-icons {
+        padding: 5px;
+        border-bottom: 1px solid #fff;
+    }
+
+
+    .user-name-icons span {
+        vertical-align: top;
+        color: yellow;
+    }
+
+
+    li.user-name-icons .name {
+        display: inline-block;
+    }
+
+    .user-name-icons .name a {
+        border-bottom: none;
+        padding: 0;
+        color: yellow;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
     .user-name-icons i.Tiny.material-icons {
-    vertical-align: middle;
-}
-   span.time i.Tiny.material-icons,
+        vertical-align: middle;
+    }
+
+    span.time i.Tiny.material-icons,
     .user-name-icons span.office {
-    color: #fff;
-}
-    .user-name-icons span.office i.Tiny.material-icons{
+        color: #fff;
+    }
+
+    .user-name-icons span.office i.Tiny.material-icons {
         color: #93c2d6;
-    } 
-    
-    
+    }
+
+
     span.reviews .material-icons {
-    font-size: 12px;
-}
-    
-    
-  .user-name-icons .img {
-    display: inline-block;
-    width: 50px;
-    vertical-align: top;
-}
+        font-size: 12px;
+    }
+
+
+    .user-name-icons .img {
+        display: inline-block;
+        width: 50px;
+        vertical-align: top;
+    }
+
     .user-name-icons .text-area {
-    display: inline-block;
-    width: calc(100% - 60px);
-}
+        display: inline-block;
+        width: calc(100% - 60px);
+    }
+
     .user-name-icons span.reviews {
-    color: #B3892E;
-}
-      .user-name-icons span.blank-star {
-    color: #fff;
-}
-    
-    
-   .user-name-icons span.date {
-    color: #27A9E1;
-} 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+        color: #B3892E;
+    }
+
+    .user-name-icons span.blank-star {
+        color: #fff;
+    }
+
+    .user-name-icons span.date {
+        color: #27A9E1;
+    }
+
+    ul.pagination {
+        display: inline-block;
+        padding: 5px;
+        background: red;
+        margin-top: 8px;
+    }
+
+    .pagination li {
+        border-radius: 0;
+    }
+
     ul.hide-on-med-and-down li a span.material-icons {
         font-size: 25px;
         line-height: 52px;
