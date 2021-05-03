@@ -956,10 +956,9 @@ ul.hide-on-med-and-down {
     .pagination li a,
     .pagination li.active,
     .pagination .page-item.disabled {
-        /*        padding: 0 5px;*/
-        padding: 0 6.6px;
+                padding: 0 5px;
         line-height: 30px;
-        font-size: 16px;
+        font-size: 10px;
         /*        margin-bottom: 10px;*/
         font-weight: 600;
 
@@ -1211,7 +1210,9 @@ ul.hide-on-med-and-down {
     .vip-paper {
         margin: 0;
     }
-
+.image-gallery .row .image-gallery {
+    margin: 30px 0;
+}
 
 }
 
