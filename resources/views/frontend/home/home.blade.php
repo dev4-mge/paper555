@@ -1,3 +1,37 @@
+<?php
+
+function time_elapsed_string($datetime, $full = false) {
+    $now = new DateTime;
+    $ago = new DateTime($datetime);
+    $diff = $now->diff($ago);
+
+    $diff->w = floor($diff->d / 7);
+    $diff->d -= $diff->w * 7;
+
+    $string = array(
+        'y' => 'year',
+        'm' => 'month',
+        'w' => 'week',
+        'd' => 'day',
+        'h' => 'hour',
+        'i' => 'minute',
+        's' => 'second',
+    );
+    foreach ($string as $k => &$v) {
+        if ($diff->$k) {
+            $v = $diff->$k . ' ' . $v . ($diff->$k > 1 ? 's' : '');
+        } else {
+            unset($string[$k]);
+        }
+    }
+
+    if (!$full) $string = array_slice($string, 0, 1);
+    return $string ? implode(', ', $string) . ' ago' : 'just now';
+}
+
+?>
+
+
 @extends('frontend.master')
 
 @section('front')
@@ -9,8 +43,12 @@
         <link rel="preconnect" href="https://fonts.gstatic.com">
         <link href="https://fonts.googleapis.com/css2?family=Acme&family=Roboto+Condensed&display=swap"
               rel="stylesheet">
-    </head>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
+</style>
+
+    </head>
+    
     <div class="viewport-content owl-carousel">
         @foreach($slider as $row)
             <div class="single-slider bg-1">
@@ -107,42 +145,44 @@
                                         </span>
                             @endif
                             <ul class="scr3">
-
-
                                 @foreach($post as $row)
-                                    <li class="list-group-item">
-
-                                        <span class="pull-right label bg-primary inline m-t-sm">{{$row->title}}</span>
-                                        <a href="{{URL('/post/view/'.$row->id)}}"> <img src="{{URL($row->user_photo)}}"
-                                                                                        class="r r-2x imgclass"> {{$row->user_name}}
-                                        </a>
-                                    </li>
+                                
+                                    <li class="user-name-icons">
+                                   
+                                   <div class="img">
+                                        <span class="image"><img src="{{URL($row->image)}}" alt=""></span>
+                                   </div>
+                                   <div class="text-area">
+                                        <span class="name"><a href="{{URL('/post/view/'.$row->user_id)}}">{{$row->full_name}}</a></span>
+                                     <span class="reviews">
+                                        <?php $i=$row->ratings; $j=1; ?>
+                                        <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                    </span>
+                                     <span class="date"><?php echo date_format($row->created_at,"d-m-Y ") ?></span>
+                                     <span class="text">Thai Lottery Singal Digit...............</span>
+                                     <span class="office"> <i class="Tiny material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE.......</span>
+                                     <span class="time"> <i class="Tiny material-icons">access_time</i><?php echo time_elapsed_string($row->created_at); ?></span>
+                                     
+                            
+                                   </div>
+                                   
+                                    
+                                 </li> 
 
 
                                 @endforeach
 
 
-                                {{--  @foreach($post as $row)
-                                      <li style="text-align: center;"><a href="{{URL('/post/view/'.$row->id)}}"><img height="150px" width="100px" src="{{URL($row->image)}}" alt="img"></a></li>
-                                  @endforeach--}}
+                                
                                   
                                   
-                                 <li class="user-name-icons">
-                                   
-                                   <div class="img">
-                                        <span class="image"><img src="http://paper.com/public/images/810473666.jpeg" alt=""></span>
-                                   </div>
-                                   <div class="text-area">
-                                        <span class="name"><a href="#">Md. Zafar</a></span>
-                                     <span class="reviews"><i class="Tiny material-icons">star</i><i class="Tiny material-icons">star</i><i class="Tiny material-icons">star</i><i class="Tiny material-icons">star</i><span class="blank-star"><i class="Tiny material-icons">star_border</i><i class="Tiny material-icons">star_border</i><i class="Tiny material-icons">star_border</i><i class="Tiny material-icons">star_border</i></span></span>
-                                     <span class="date">02.05.2021</span>
-                                     <span class="text">Thai Lottery Singal Digit...............</span>
-                                     <span class="office"> <i class="Tiny material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE.......</span>
-                                     <span class="time"> <i class="Tiny material-icons">access_time</i> 45 Minutes</span>
-                                   </div>
-                                   
-                                    
-                                 </li> 
+                                 
                                   
                             </ul>
                             
@@ -163,7 +203,7 @@
                         </div>
                         <div class="col m6 s12">
                             <div class="vip-paper box-shadow z-depth-2 no-margin ">
-                                <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center; color:green;">
+                                <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center; color:white;">
                                     Active Members</h2>
                                 <ul style="font-family: 'Acme', sans-serif;
 font-family: 'Roboto Condensed', sans-serif;" class="scr2 active">
@@ -172,8 +212,8 @@ font-family: 'Roboto Condensed', sans-serif;" class="scr2 active">
                                         <li><a href="#"><img src="{{URL($row->image)}}" alt="img">{{$row->full_name}}
                                                 <span
                                                     @if($activemember) @foreach($activemember as $act) @if($act->name==$row->id)class="circle badge green"
-                                                    @else class="circle badge red"
-                                                    @endif @endforeach class="circle badge red" @else @endif ></span>
+                                                    @else class="circle badge black"
+                                                    @endif @endforeach class="circle badge black" @else @endif ></span>
                                             </a></li>
 
                                     @endforeach
@@ -189,7 +229,7 @@ font-family: 'Roboto Condensed', sans-serif;" class="scr2 active">
 
 
                                 <div class="vip-paper box-shadow z-depth-2 no-margin">
-                                    <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center;color:red;">
+                                    <h2 style="font-family: 'Acme', sans-serif;font-size:26px; text-align:center;color:white;">
                                         Vip Gallery</h2>
                                     <ul class="scr3">
                                         @foreach($data as $row)

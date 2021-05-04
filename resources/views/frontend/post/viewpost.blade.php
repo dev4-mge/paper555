@@ -2,44 +2,75 @@
 
 @section('front')
 
-    <div class="">
+    <div class="viewPost">
 
 
 
     	<div class="row">
+            {{ $data->links() }}
+            <div class="user-name-icons test">
+                                   
+                                   <div class="img">
+                                        <span class="image-test"><img src="{{URL($user->image)}}" alt=""></span>
+                                   </div>
+                                   <div class="text-area">
+                                        <span class="name"><a href="{{URL('/post/view/'.$user->user_id)}}">{{$user->full_name}}</a></span>
+                                     <span class="reviews">
+                                        <?php $i=$user->ratings; $j=1; ?>
+                                        <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                     <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
+                                    </span>
+                                     
+                                     <p>
+                                     <span class="office"> <i class="Tiny material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE</span>
+                                     
+                                     </p>
+                            
+                                   </div>
+                                   
+                                    
+                                 </div> 
+                                 <div class="view-post-bottom">
+                                     <p>05 May 2021 Share and add wealth together</p>
+                                     <p>April 22, 2021, 15:45:36</p>
+                                 </div>
+                                 </div>
+            @foreach($data as $row)
     		<div class="col s12 m6 l6">
-                    <div class="card" style="margin: 20px;padding: 20px">
-	                <div ><h4>{{$data->title}}</h4></div>
-                    <p>Author : <span style="color: blue"><img class="imgclass" src="{{URL($data->user_photo)}}" alt="img">{{$data->user_name}}</span></p>
+                
+                    
+	                
+                    
 	        <div>
-	            <img  class="postImage" src="{{URL($data->image)}}" alt="" class="materialboxed responsive-img card">
+	            <img  class="postImage" src="{{URL($row->image)}}" alt="" class="materialboxed responsive-img card">
 	        </div>
 	        <div style="padding-bottom: 30px">
-	            {!! $data->post !!}
+	            
 	        </div>
-            </div>
+            
+
         </div>
+        @endforeach
 
         <div class="col s12 m6 l6">
-                <div class="card" style="margin: 20px;padding: 20px;">
+                <div class="card" style="padding: 20px;">
 
                     <h4>All Comments</h4>
 
                     <div class="row">
-                        @foreach($comment as $row)
-
-                            <div>
-                            	<h5><img class="imgclass" src="{{URL($data->user_photo)}}" alt="img"><span style="color: blue">{{$row->user_name}}</span></h5>
-                            	<p>{!! $row->comment !!}</p>
-                            </div>
-                            @endforeach
+                       
 
                             <div>
                             	<p style="color: green;font-weight: bold">Make a comment</p>
                             	<div>
                             		<form  id="commentForm" >
                             			{{ csrf_field() }}
-                            			<input type="hidden" name="post_id" value="{{$data->id}}">
+                            			<input type="hidden" name="post_id" value="">
                             			<div><textarea id="text" required name="comment"></textarea></div>
                                         <div class="emotion expression">
                                             <i class="icon icon-emoticon-smile"></i>
@@ -71,40 +102,7 @@
                                     .emotion i{ cursor: pointer;}
                                 </style>
 
-                              <!-- <div class="row center-align">
-                                 {{$comment->links()}}
-                              </div> -->
-
-
-
-
-
-
-                                <div class="pagination" style="margin: 30px;padding-left: 63px;">
-                                    {{-- Previous Page Link --}}
-                                    @if ($comment->onFirstPage())
-                                    <li class="disabled"><a href="#!"><i class="material-icons">chevron_left</i></a></li>
-                                    @else
-                                    <li class="waves-effect"><a href="{{ $comment->previousPageUrl() }}"><i class="material-icons">chevron_left</i></a></li>
-                                    @endif
-
-                                    {{-- Page Number Links --}}
-                                    @for($i=1; $i<=$comment->lastPage(); $i++)
-                                        @if($i==$comment->currentPage())
-                                            <li class="active"><a href="?page={{$i}}">{{$i}}</a></li>
-                                        @else
-                                            <li class="waves-effect"><a href="?page={{$i}}">{{$i}}</a></li>
-                                        @endif
-                                    @endfor
-
-                                    {{-- Next Page Link --}}
-                                    @if ($comment->hasMorePages())
-                                    <li class="waves-effect"><a href="{{ $comment->nextPageUrl() }}"><i class="material-icons">chevron_right</i></a></li>
-                                    @else
-                                    <li class="disabled"><a href="#!"><i class="material-icons">chevron_right</i></a></li>
-                                    @endif
-
-                                </div>
+                        
 
 
 
@@ -125,6 +123,8 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
+            $('.pagination > :first-child > .page-link').text('Prev');
+            $('.pagination > :last-child > .page-link').text('Next');
             $('.emotion i').click(function(){
                    iconclass =   $(this).attr('class');
                   icon = '<i class="'+iconclass+'"></i>';
@@ -148,7 +148,7 @@
 			                    },
 			                    success: function (data) {
 			                    	$('#text').val('');
-			                        window.location.href = "{{URL::to('/post/view/'.$data->id)}}"
+			                        window.location.href = "{{URL::to('/post/view/')}}"
 			                        $('#message').css('display', 'block');
 			                        $('#message').html(data.message);
 			                        $('#message').addClass(data.class_name);

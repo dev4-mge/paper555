@@ -214,6 +214,14 @@ class GalleryController extends Controller
         whereRaw('DATEDIFF(now(),date) > expiry')->distinct()->orderBy('date', 'desc')->get();
         $alluser = Vipuser::where('status', '1')->whereRaw('DATEDIFF(now(),date) < plan')->orderBy('id', 'desc')->get();
         $post = Post::where('status', "1")->select('id', 'user_name', 'title', 'user_photo', 'image')->orderBy('id', 'desc')->get();
+
+        // $postUser=Post::select('user_id','id')->groupBy('user_id')->get();
+        // print_r($postUser);
+        // exit;
+
+        $post=Vipuser::join('posts','vipusers.id','=','posts.user_id')
+                        ->select('vipusers.full_name','vipusers.ratings','vipusers.image','posts.user_id','posts.created_at')->orderBy('posts.created_at', 'desc')->groupBy('vipusers.phone')->get();
+                        
         $activemember = Info::orderBy('id', 'desc')->get();
         $freeRecord = Gallery::select('date')->where('section', 'Free record')->distinct()->orderBy('date', 'desc')->get();
 //        return response()->json($data);
