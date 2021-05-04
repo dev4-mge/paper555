@@ -9,13 +9,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Goldman&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Goldman&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital@1&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400&display=swap');
 .font {
     /*font-family: 'Anaheim';font-size: 22px;*/
     /*font-family: 'Goldman', cursive;*/
     /*font-family: 'Goldman', cursive;*/
     /*font-family: 'Titillium Web', sans-serif;*/
-    font-family: 'Source Code Pro', monospace;
+    /*font-family: 'Source Code Pro', monospace;*/
+    font-family: 'Noto Sans JP', sans-serif;
 
 }
 
@@ -48,6 +49,7 @@
     max-height: 273px;
     min-height: 273px;
     overflow-y: scroll;
+    background-color: #DB3A29;
 }
 
 ul {
@@ -150,7 +152,8 @@ label {
 body {
     margin: 0;
     /*background-color: lightyellow;*/
-    background-color: #DB3A29;
+    background-color: #8E252D;
+    /*#8E252D  DB3A29*/
 }
 
 .f {
@@ -214,7 +217,7 @@ ul#mobile-demo li > a:hover {
 
 
 .image-gallery {
-    margin: 30px 0;
+    margin: 10px 0;
 }
 
 .single-images {
@@ -330,7 +333,7 @@ ul#mobile-demo li > a:hover {
 
 .vip-paper h2 {
     color: #fff;
-    background: #2a2a2a;
+    background: #95232a;
     padding: 15px;
 }
 
@@ -640,9 +643,7 @@ ul.footer-menu li a:hover {
 }
 
 .postImage {
-    min-height: 300px;
-    max-height: 300px;
-    max-width: 321px;
+        max-width: 373px;
 }
 
 .imgclass {
@@ -925,6 +926,11 @@ ul.hide-on-med-and-down {
         display: none;
     }
 
+    .viewPost{
+        margin-top: 30px;
+        padding: 20px;
+    }
+
 
 
 }
@@ -959,7 +965,7 @@ ul.hide-on-med-and-down {
     .pagination li a,
     .pagination li.active,
     .pagination .page-item.disabled {
-                padding: 0 5px;
+                padding: 0 7px;
         line-height: 30px;
         font-size: 10px;
         /*        margin-bottom: 10px;*/
@@ -1007,8 +1013,7 @@ ul.hide-on-med-and-down {
     .user-name-icons .image {
         display: inline-block;
         width: 50px;
-        height: 50px;
-        border-radius: 50%;
+        height: 60px;
         overflow: hidden;
     }
 
@@ -1022,9 +1027,32 @@ ul.hide-on-med-and-down {
     }
 
 
+    .test{
+        padding-left: 25px;
+        background-color: #DB3A29;
+        margin-top: 10px;
+    }
+
+    .image-test{
+            display: inline-block;
+    width: 56px;
+    height: 65px;
+    overflow: hidden;
+    }
+
+    .image-test img {
+        width: 100%;
+    }
+
+    .view-post-bottom{
+        background-color: orange;
+            padding-left: 20px;
+    font-size: 10px;
+    }
+
     .user-name-icons span {
         vertical-align: top;
-        color: yellow;
+        /*color: yellow;*/
     }
 
 
@@ -1049,6 +1077,10 @@ ul.hide-on-med-and-down {
         color: #fff;
     }
 
+    span.time{
+        color : yellow;
+    }
+
     .user-name-icons span.office i.Tiny.material-icons {
         color: #93c2d6;
     }
@@ -1071,7 +1103,11 @@ ul.hide-on-med-and-down {
     }
 
     .user-name-icons span.reviews {
-        color: #B3892E;
+        color: #fff;
+    }
+
+    .user-name-icons span.reviews .checked {
+        color: yellow;
     }
 
     .user-name-icons span.blank-star {
@@ -1083,11 +1119,17 @@ ul.hide-on-med-and-down {
     }
 
     ul.pagination {
-        display: block;
+        /*display: block;
         overflow: hidden;
         padding: 5px;
         background: red;
+        margin-top: 8px;*/
+        display: block;
+        overflow: hidden;
+        padding: 0px;
         margin-top: 8px;
+        background: #4BB04C;
+        margin-bottom: 2px;
     }
 
     .pagination li {
@@ -1133,6 +1175,7 @@ ul.hide-on-med-and-down {
 
     .vip-paper.box-shadow.z-depth-2.no-margin {
         margin-top: 25px;
+        background-color: #DB3A29;
     }
 
     .main-content {

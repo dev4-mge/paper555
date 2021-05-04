@@ -68,10 +68,11 @@ class PostController extends Controller
     }
 
     public function view_post($id){
-        $data=Post::where('id',$id)->first();
-        $comment=Comment::where('post_id',$id)->orderBy('created_at', 'DESC')->paginate(3);
+        $data=Post::where('user_id',$id)->orderBy('created_at', 'DESC')->paginate(1);
+        // $comment=Comment::where('post_id',$id)->orderBy('created_at', 'DESC')->paginate(3);
 //        return response()->json($data);
-        return view('frontend.post.viewpost',compact(['data','comment']));
+        $user=Vipuser::where('id',$id)->first();
+        return view('frontend.post.viewpost',compact(['data','user']));
     }
 
     public function addNotice(){
