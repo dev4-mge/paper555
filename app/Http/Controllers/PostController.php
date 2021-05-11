@@ -11,9 +11,20 @@ use App\notice;
 use App\Youtubelink;
 use App\Comment;
 use App\User;
+use Illuminate\Support\Facades\Auth;
 use Validator;
+use Illuminate\Routing\UrlGenerator;
+
 class PostController extends Controller
 {
+
+    protected $url;
+
+    public function __construct(UrlGenerator $url)
+    {
+        $this->url = $url;
+    }
+
     public function index(){
         $user = Vipuser::where('status', '1')->where('phone', Session::get('phone'))->where('password', Session::get('password'))->first();
         //->
@@ -169,14 +180,53 @@ class PostController extends Controller
             $data->user_id= "not logged user";
             $data->post_id=$request->post_id;
             $data->user_photo="/frontend/images/download.jpeg";
-            $data->user_name="Not logged user";
+            $data->user_name="Guest user";
             $data->save();
         }
 
         return response()->json([
-                'message' => 'Commented Successfully',
-                'class_name' => 'success'
+                'comment' => $data->comment,
+                'userPhoto'=>$this->url->to('/').$data->user_photo,
+                'userName'=>$data->user_name,
+                'message'=>'Commented successfully',
+                'class_name'=>'success'
             ]);
+    }
+
+    public function gifComment($id,$postId){
+        $data=new Comment();
+        if(Session::has('name')){
+            $data->comment=$id;
+            $data->user_id= Session::get('id');
+            $data->post_id=$postId;
+            $data->user_photo=Session::get('image');
+            $data->user_name=Session::get('name');
+            $data->save();
+        }else{
+            $data->comment=$id;
+            $data->user_id= "not logged user";
+            $data->post_id=$postId;
+            $data->user_photo="/frontend/images/download.jpeg";
+            $data->user_name="Guest user";
+            $data->save();
+        }
+
+        return response()->json([
+                'comment' => $this->gifArray()[$data->comment],
+                'userPhoto'=>$this->url->to('/').$data->user_photo,
+                'userName'=>$data->user_name,
+                'message'=>'Commented successfully',
+                'class_name'=>'success'
+            ]);
+    }
+
+    public function gifArray(){
+        return [
+    'gif_1'=>'https://media.giphy.com/media/l1J9wXoC8W4JFmREY/giphy.gif',
+    'gif_2'=>'https://media.giphy.com/media/TE66X5WGlWpq1edhOV/giphy.gif',
+    'gif_3'=>'https://media.giphy.com/media/W2oKWbIYEioXgxVmEM/giphy.gif',
+    'gif_4'=>'https://media.giphy.com/media/WU6cG51Jq1DNP2gD70/giphy.gif'
+];
     }
 
     public function createPostUser(){
@@ -245,5 +295,45 @@ class PostController extends Controller
         $data->status="0";
         $data->save();
         return back();
+    }
+
+    public function reactValidation($id){
+        if (Session::has('react_cookie')){
+            return response()->json([
+                "message"=>"Sorry you already reacted"
+            ]);
+        }else{
+            Session::put('react_cookie',$_COOKIE['laravel_session']);
+        }
+    }
+
+    public function react($id){
+
+        $ids=explode("_", $id);
+        $data=Post::where('id',$ids[0])->first();
+        if($ids[1]==1){
+            $data->thumbs+=1;
+        }else if($ids[1]==2){
+            $data->love+=1;
+        }else if($ids[1]==3){
+            $data->surprise+=1;
+        }else if($ids[1]==4){
+            $data->laough+=1;
+        }
+
+        $data->save();
+
+        return response()->json([
+            "message"=>"reacted successfully",
+            "count"=>$data->thumbs+$data->love+$data->surprise+$data->laough,
+            "laough"=>$data->laough,
+            "love"=>$data->love,
+            "thumbs"=>$data->thumbs,
+            "surprise"=>$data->surprise
+        ]);
+        // return Session::get('react_cookie');
+        
+
+
     }
 }

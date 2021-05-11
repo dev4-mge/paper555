@@ -9,11 +9,10 @@
             {{ csrf_field() }}
             <div class="form-group">
                 <table class="table">
-                    <tr>
-                        <td width="15%" align="right"><label>Select a date</label></td>
-                        <td width="15%"><input type="date" name="date" id="date"/></td>
-                        <td width="20%" align="right"><label>Select a type</label></td>
-                        <td width="15%" align=""><select name="section" class="section">
+                        <tr width="15%" align="right"><label>Select a date</label></tr>
+                        <tr width="15%"><input class="form-control" type="date" name="date" id="date"/></tr>
+                        <tr width="20%" align="right"><label>Select a type</label></tr>
+                        <tr width="15%" align=""><select class="form-control section" name="section" >
                                 <option value="Vip">Vip</option>
                                 <option value="First paper">First paper</option>
                                 <option value="Second paper">Second paper</option>
@@ -25,17 +24,14 @@
                                 <option value="Home3">Home 3</option>
                                 <option value="Home4">Home 4</option>
 
-                            </select></td>
-                        <td width="15%" align="right"><label id="expiryLabel">Expiry day</label></td>
-                        <td width="15%"><input type="number" id="expiryField" name="expiry" required="false"/></td>
-                    </tr>
+                            </select></tr>
+                        <tr width="15%" align="right"><label id="expiryLabel">Expiry day</label></tr>
+                        <tr width="15%"><input class="form-control" type="number" id="expiryField" name="expiry" required="false"/></tr>
+                    
                     <tr>
-                        <td></td>
-                        <td width="50"><span class="text-muted">Only jpg, png, gif</span></td>
-                        <td width="10"></td>
-                        <td width="30"></td>
-                        <td width="10"></td>
-                        <td width="10"></td>
+                       
+                        <span class="text-muted">Only jpg, png, gif</span>
+                        
 
                     </tr>
                 </table>

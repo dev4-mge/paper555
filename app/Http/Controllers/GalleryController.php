@@ -204,10 +204,10 @@ class GalleryController extends Controller
         $youtube = Youtubelink::where('status', '1')->first();
         $notice = notice::all();
         
-        $homeImage1 = Gallery::where('section', 'Home1')->paginate(1, ['*'], 'homeImage1');
-        $homeImage2 = Gallery::where('section', 'Home2')->paginate(1, ['*'], 'homeImage2');
-        $homeImage3 = Gallery::where('section', 'Home3')->paginate(1, ['*'], 'homeImage3');
-        $homeImage4 = Gallery::where('section', 'Home4')->paginate(1, ['*'], 'homeImage4');
+        $homeImage1 = Gallery::where('section', 'Home1')->orderBy('id','desc')->paginate(1, ['*'], 'homeImage1');
+        $homeImage2 = Gallery::where('section', 'Home2')->orderBy('id','desc')->paginate(1, ['*'], 'homeImage2');
+        $homeImage3 = Gallery::where('section', 'Home3')->orderBy('id','desc')->paginate(1, ['*'], 'homeImage3');
+        $homeImage4 = Gallery::where('section', 'Home4')->orderBy('id','desc')->paginate(1, ['*'], 'homeImage4');
         
         
         $data = Gallery::select('date')->where('section', 'Vip')->

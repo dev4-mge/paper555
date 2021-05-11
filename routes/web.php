@@ -51,6 +51,10 @@ Route::get('/user/change/password','CredentialController@chnageUserPasswordForm'
 Route::post('/user/change/password/save','CredentialController@chnageUserPassword');
 
 
+//Ratings
+Route::get('/user/ratings/reaction/{id}','PostController@react');
+Route::get('/user/comment/gif/{id}/{postId}','PostController@gifComment');
+
 //Admin
 
 

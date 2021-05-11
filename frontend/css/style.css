@@ -217,7 +217,7 @@ ul#mobile-demo li > a:hover {
 
 
 .image-gallery {
-    margin: 10px 0;
+    margin: 0px 0;
 }
 
 .single-images {
@@ -643,12 +643,12 @@ ul.footer-menu li a:hover {
 }
 
 .postImage {
-        max-width: 373px;
+        max-width: 100%;
 }
 
 .imgclass {
-    width: 45px;
-    height: 45px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     margin-right: 15px;
     vertical-align: middle;
@@ -675,7 +675,7 @@ ul.footer-menu li a:hover {
 
 ul.hide-on-med-and-down {
     overflow: hidden;
-    display: flex;
+    display: flex !important;
     justify-content: space-around;
 }
 
@@ -684,6 +684,30 @@ ul.hide-on-med-and-down {
     color: yellow;
 }
 
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  top: 20px;
+    left: 0;
+    visibility: hidden;
+    width: 114px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+ 
 @media only screen and (min-width: 768px) and (max-width: 991px) {
     ul.navbar-nav.mr-auto li a {
         font-size: 16px;
@@ -697,7 +721,15 @@ ul.hide-on-med-and-down {
     }
 
 }
-
+@media only screen and  (min-width: 992px) {
+    ul.hide-on-med-and-down li a span.material-icons {
+        font-size: 30px;
+        line-height: 34px;
+        display: inline-block;
+     vertical-align: middle;
+     margin-right: 5px;
+    }
+}
 @media only screen and (min-width: 768px) {
 
     .logo-area {
@@ -710,14 +742,16 @@ ul.hide-on-med-and-down {
 
 
 
+/*
     ul.hide-on-med-and-down li a span.material-icons {
         display: none;
     }
+*/
 
     ul.hide-on-med-and-down li a {
         font-style: normal;
         text-transform: uppercase;
-        font-size: 14px;
+        font-size: 20px;
         font-family: 'Nunito', sans-serif;
         font-weight: 400;
         transition: .3s;
@@ -739,11 +773,105 @@ ul.hide-on-med-and-down {
     .login-area {
         text-align: right;
     }
+    
+    
+    .owl-carousel .owl-item img{
+        height: 80vh !important;
+    }
+    
 
 }
 
 
 @media only screen and (max-width: 768px) {
+
+    /*.comments-all{
+        height: 200px;
+        overflow: scroll;
+    }*/
+
+    .all-gif{
+        margin-bottom: 15px;
+        padding-left: 10px;
+    }
+
+    .all-gif img{
+        margin-right: 5px;
+    }
+
+    #text-area{
+        background-color: #f0f2f5;
+        border-radius: 20px;
+        border: none;
+        outline: none;
+        padding: 10px;
+    }
+
+    #text-area::placeholder{
+        color: black;
+    }
+
+    .comment-title{
+        font-weight: 600;
+    }
+
+    .comment-p p{
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .comment-part{
+        background-color: #f0f2f5;
+        width: 190px !important;
+        border-radius: 25px;
+        padding: 15px !important;
+        font-size: 12px;
+    }
+    .comments-title{
+        margin-top: 0px;
+        font-size: 16px;
+        color: blue;
+    }
+
+    .custom-height{
+        height: 200px;
+        overflow: scroll;
+    }
+
+    .custom-review{
+        border: 1px solid #fff;
+        border-radius: 12px;
+        /* padding-right: 3px; */
+        width: 190px;
+            padding: 5px;
+    padding-left: 15px;
+    margin-top: 6px;
+    background-color: #fff;
+    }
+
+
+
+
+    .custom-review i{
+        font-size: 20px;
+        padding-right: 15px;
+    }
+
+    .custom-review .like{
+        color: blue;
+    }
+
+    .custom-review .heart{
+        color: red;
+    }
+
+    .custom-review .surprise{
+        color: #FFCC00;
+    }
+
+    .custom-review .laugh{
+        color: #FFCC00;
+    }
 
 
     .logo-area {
@@ -930,7 +1058,11 @@ ul.hide-on-med-and-down {
         margin-top: 30px;
         padding: 20px;
     }
-
+ ul.hide-on-med-and-down li a span.material-icons {
+        font-size: 25px;
+        line-height: 52px;
+        display: block;
+    }
 
 
 }
@@ -1072,16 +1204,16 @@ ul.hide-on-med-and-down {
         vertical-align: middle;
     }
 
-    span.time i.Tiny.material-icons,
-    .user-name-icons span.office {
+    p.time i.Tiny.material-icons,
+    .user-name-icons p.office {
         color: #fff;
     }
 
-    span.time{
+    p.time{
         color : yellow;
     }
 
-    .user-name-icons span.office i.Tiny.material-icons {
+    .user-name-icons p.office i.Tiny.material-icons {
         color: #93c2d6;
     }
 
@@ -1099,7 +1231,7 @@ ul.hide-on-med-and-down {
 
     .user-name-icons .text-area {
         display: inline-block;
-        width: calc(100% - 60px);
+        width: calc(100% - 70px);
     }
 
     .user-name-icons span.reviews {
@@ -1114,8 +1246,17 @@ ul.hide-on-med-and-down {
         color: #fff;
     }
 
-    .user-name-icons span.date {
+    .user-name-icons p.date {
         color: #27A9E1;
+        
+    }
+    .user-name-icons .text{
+        color: yellow;
+    }
+
+    .user-name-icons p{
+        margin-top: 0;
+        margin-bottom: 0;
     }
 
     ul.pagination {
@@ -1136,12 +1277,7 @@ ul.hide-on-med-and-down {
         border-radius: 0;
     }
 
-    ul.hide-on-med-and-down li a span.material-icons {
-        font-size: 25px;
-        line-height: 52px;
-        display: block;
-    }
-
+   
     .owl-carousel .owl-item img {
         height: 220px;
     }
@@ -1174,7 +1310,6 @@ ul.hide-on-med-and-down {
     }
 
     .vip-paper.box-shadow.z-depth-2.no-margin {
-        margin-top: 25px;
         background-color: #DB3A29;
     }
 
@@ -1187,11 +1322,7 @@ ul.hide-on-med-and-down {
         padding: 4px 20px;
     }
 
-    ul.hide-on-med-and-down li a {
-        font-size: 10px;
-        padding-left: 13px;
-        padding-right: 13px;
-    }
+  
 
     .vip-paper {
         margin: 0;
@@ -1248,7 +1379,25 @@ ul.hide-on-med-and-down {
         color: yellow;
     }
 
-    /**/
+     ul.hide-on-med-and-down li a {
+        font-size: 10px;
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+        .vip-paper h2 {
+        padding: 8px;
+        margin-top: 10px;
+    }
+
+    .video-area-bg {
+        padding: 0;
+    }
+
+    .video-area{
+        margin-top: 10px;
+    }
+
 
 
 }
@@ -1261,9 +1410,6 @@ ul.hide-on-med-and-down {
         font-size: 16px;
     }
 
-    .vip-paper h2 {
-        font-size: 20px;
-    }
 
 }
 

@@ -164,10 +164,10 @@ function time_elapsed_string($datetime, $full = false) {
                                      <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
                                      <span  class="fa fa-star <?php if($j<=$i){ echo "checked"; } $j+=1; ?>"></span>
                                     </span>
-                                     <span class="date"><?php echo date_format($row->created_at,"d-m-Y ") ?></span>
-                                     <span class="text">Thai Lottery Singal Digit...............</span>
-                                     <span class="office"> <i class="Tiny material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE.......</span>
-                                     <span class="time"> <i class="Tiny material-icons">access_time</i><?php echo time_elapsed_string($row->created_at); ?></span>
+                                     <p class="date"><?php echo date_format($row->created_at,"d-m-Y ") ?></p>
+                                     <p class="text">Thai Lottery Singal Digit...............</p>
+                                     <p class="office"> <i class="Tiny material-icons">brightness_7</i> GOVERNMENT LOTTERY OFFICE.......</p>
+                                     <p class="time"> <i class="Tiny material-icons">access_time</i><?php echo time_elapsed_string($row->created_at); ?></p>
                                      
                             
                                    </div>
